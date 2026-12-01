@@ -1,0 +1,2 @@
+const num=(v:string|undefined,f:number)=>{const n=Number(v);return v&&Number.isFinite(n)&&n>=0?n:f};
+export const store={name:process.env.NEXT_PUBLIC_STORE_NAME||"Lanche da Praça",whatsapp:(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER||"").replace(/\D/g,""),pix:process.env.NEXT_PUBLIC_PIX_KEY||"Configure sua chave Pix",fee:num(process.env.NEXT_PUBLIC_DELIVERY_FEE,5),time:process.env.NEXT_PUBLIC_ESTIMATED_TIME||"30–50 min",hours:"18h às 23h"};
