@@ -1,0 +1,10 @@
+{
+  "name": "Lanche da Praça",
+  "short_name": "Lanche",
+  "description": "Cardápio e pedidos online",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f5f0",
+  "theme_color": "#171714",
+  "icons": []
+}
