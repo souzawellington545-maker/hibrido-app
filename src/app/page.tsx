@@ -1,4 +1,4 @@
-use client";
+'use client';
 import {useEffect,useMemo,useState} from "react";
 import {menu} from "@/data/menu";import {store} from "@/config/store";import type {CartLine,Category,Product} from "@/types";
 const cats:Category[]=["Todos","Lanches","Porções","Bebidas","Combos"];
