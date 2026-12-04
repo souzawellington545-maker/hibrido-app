@@ -79,3 +79,32 @@
 .category-shortcuts span img{width:100%;height:100%;object-fit:cover;display:block}
 .category-shortcuts button{overflow:hidden;padding:0 0 10px}
 @media(max-width:520px){.hero-burger{width:40%;margin-right:-8px}.category-shortcuts span{height:63px}}
+
+
+/* Ajuste final da identidade visual: vermelho + amarelo, sem tela branca */
+:root{--ink:#381015;--muted:#80585a;--line:#efbd75;--cream:#fff0c9;--lime:#ffd84a;--green:#a90f1b;--orange:#e52a25}
+html,body{background:#fff0c9!important}
+body{background:linear-gradient(180deg,#ffe7a3 0,#fff0c9 360px,#ffe9b4 100%)!important;color:#381015}
+.shell{background:transparent}
+.topbar{background:#a90f1b;color:#fff;border-radius:0 0 20px 20px;padding:16px 18px;margin:0 -12px 12px;box-shadow:0 8px 22px #7a101b25}
+.brand strong,.brand span,.open-label{color:#fff}
+.brandmark{background:#ffd43b;color:#8f0d18}
+.tabs{background:#8f0d18f2;border:0;border-radius:16px;padding:8px;margin-bottom:14px}
+.tab{color:#ffe8a5}
+.tab.active{background:#ffd43b;color:#8f0d18}
+.section-head h2,.menu-category{color:#97101c}
+.section-head small{color:#795050}
+.count{background:#ffd43b;color:#8f0d18}
+.product-card,.checkout-card,.panel-card,.order-card,.delivery-card{background:#fff4d9;border:1px solid #efc16d;box-shadow:0 8px 20px #7a101b16}
+.food-emoji{background:#ffe2a0}
+.product-info strong{color:#451016}
+.product-info small{color:#80585a}
+.product-bottom b{color:#a90f1b}
+.add-btn,.primary{background:#a90f1b;color:#fff}
+.category-shortcuts button{background:linear-gradient(145deg,#bd1522,#780b14);border:2px solid #ffd43b;color:#fff}
+.hero-showcase{border:2px solid #ffd43b}
+.checkout-card .section-head{background:#ffe4a2;border-radius:12px;padding:12px}
+.form-grid input,.form-grid select,.standalone{background:#fffaf0;border-color:#e7b75e}
+.sticky-cart{border:2px solid #ffd43b;background:linear-gradient(110deg,#850b15,#c91c28)}
+.footer{color:#80585a}
+@media(max-width:520px){.topbar{margin-left:-12px;margin-right:-12px;border-radius:0 0 18px 18px}}
