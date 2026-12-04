@@ -2,15 +2,15 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-type Product = { id:string; name:string; price:number; category:string; emoji:string; description?:string; available:boolean; today:boolean; slot?:boolean };
+type Product = { id:string; name:string; price:number; category:string; emoji:string; image?:string; description?:string; available:boolean; today:boolean; slot?:boolean };
 type Line = { productId:string; name:string; price:number; qty:number; note:string };
 type Order = { id:string; createdAt:string; customer:string; phone:string; address:string; reference:string; kind:'Entrega'|'Retirar no Local'; payment:'Pix'|'Dinheiro'|'Cartão'; changeFor:number|null; paid?:boolean; items:Line[]; total:number; status:'Novo'|'Na Chapa'|'Pronto p/ Entrega'|'Em Rota'|'Concluído'; source:'Cardápio'|'Balcão/WhatsApp' };
 type Data = { products:Product[]; orders:Order[]; pin:string; sound:boolean; storeName:string };
 const KEY='lanchonete-operacao-v1';
 const seedProducts:Product[]=[
-{id:'coxinha',name:'Coxinha',price:6,category:'Salgados',emoji:'🍗',description:'Coxinha crocante',available:true,today:true},
-{id:'risole',name:'Risole',price:6,category:'Salgados',emoji:'🥟',description:'Risole do dia',available:true,today:true},
-{id:'apimentado',name:'Apimentado',price:7,category:'Salgados',emoji:'🌶️',description:'Salgado apimentado',available:true,today:true},
+{id:'coxinha',name:'Coxinha de frango',price:6,category:'Salgados',emoji:'🍗',image:'https://img0.didiglobal.com/static/soda_public/img_c4b9736ef1abdb029c4c7d96ae79e8f7.png',description:'Massa macia, recheio de frango e casquinha dourada.',available:true,today:true},
+{id:'risole',name:'Risole',price:6,category:'Salgados',emoji:'🥟',image:'https://img0.didiglobal.com/static/soda_public/img_c4b9736ef1abdb029c4c7d96ae79e8f7.png',description:'Risole tradicional, empanado e bem douradinho.',available:true,today:true},
+{id:'apimentado',name:'Risole apimentado',price:7,category:'Salgados',emoji:'🌶️',image:'https://img0.didiglobal.com/static/soda_public/img_c4b9736ef1abdb029c4c7d96ae79e8f7.png',description:'Risole dourado com recheio levemente picante.',available:true,today:true},
 {id:'cachorro-quente',name:'Cachorro-quente',price:10,category:'Lanches',emoji:'🌭',description:'Cachorro-quente',available:true,today:true},
 {id:'hamb-10',name:'Hambúrguer',price:10,category:'Lanches',emoji:'🍔',description:'Hambúrguer tradicional',available:true,today:true},
 {id:'hamb-12',name:'Hambúrguer',price:12,category:'Lanches',emoji:'🍔',description:'Hambúrguer especial',available:true,today:true},
@@ -48,7 +48,7 @@ export default function Home(){
  const [manual,setManual]=useState({customer:'',phone:'',address:'',reference:'',item:'',price:'',qty:'1',kind:'Entrega',payment:'Dinheiro',changeFor:''});
  const [soundOn,setSoundOn]=useState(false);
  const audioRef=useRef<AudioContext|null>(null);
- useEffect(()=>{try{const raw=localStorage.getItem(KEY);if(raw){const parsed=JSON.parse(raw);setData({...initial,...parsed,products:Array.isArray(parsed.products)?parsed.products:seedProducts,orders:Array.isArray(parsed.orders)?parsed.orders:sampleOrders()});setSoundOn(!!parsed.sound)} }catch{}setLoaded(true)},[]);
+ useEffect(()=>{try{const raw=localStorage.getItem(KEY);if(raw){const parsed=JSON.parse(raw);setData({...initial,...parsed,products:Array.isArray(parsed.products)?parsed.products.map((p:Product)=>p.id==='apimentado'?{...p,name:'Risole apimentado',description:'Risole dourado com recheio levemente picante.',image:'https://img0.didiglobal.com/static/soda_public/img_c4b9736ef1abdb029c4c7d96ae79e8f7.png'}:p.id==='coxinha'?{...p,name:'Coxinha de frango',description:'Massa macia, recheio de frango e casquinha dourada.',image:'https://img0.didiglobal.com/static/soda_public/img_c4b9736ef1abdb029c4c7d96ae79e8f7.png'}:p.id==='risole'?{...p,name:'Risole',description:'Risole tradicional, empanado e bem douradinho.',image:'https://img0.didiglobal.com/static/soda_public/img_c4b9736ef1abdb029c4c7d96ae79e8f7.png'}:p):seedProducts,orders:Array.isArray(parsed.orders)?parsed.orders:sampleOrders()});setSoundOn(!!parsed.sound)} }catch{}setLoaded(true)},[]);
  useEffect(()=>{if(loaded)localStorage.setItem(KEY,JSON.stringify({...data,sound:soundOn}))},[data,loaded,soundOn]);
  useEffect(()=>{if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{})},[]);
  useEffect(()=>{const onStorage=(e:StorageEvent)=>{if(e.key===KEY&&e.newValue){try{const next=JSON.parse(e.newValue);setData((old)=>{if(Array.isArray(next.orders)&&next.orders.length>old.orders.length&&soundOn)beep();return {...old,...next}});}catch{}}};window.addEventListener('storage',onStorage);return()=>window.removeEventListener('storage',onStorage)},[soundOn]);
@@ -82,7 +82,7 @@ export default function Home(){
   {area==='cliente'&&<section>
    <div className="hero"><div className="eyebrow">CARDÁPIO DO DIA</div><h1>O que vai ser<br/>hoje?</h1><p>Escolha seus lanches e peça em poucos passos.</p><div className="hero-foot">🛍️ Retirada no local ou entrega</div></div>
    <div className="section-head"><div><h2>Disponível hoje</h2><small>Só aparece o que ainda temos</small></div><span className="count">{available.length} itens</span></div>
-   <div className="product-grid">{available.map(p=><article className="product-card" key={p.id}><div className="food-emoji">{p.emoji}</div><div className="product-info"><div><strong>{p.name}</strong><small>{p.description}</small></div><div className="product-bottom"><b>{money(p.price)}</b><button className="add-btn" onClick={()=>addToCart(p)}>+ Adicionar</button></div></div></article>)}</div>
+   <div className="product-grid">{available.map(p=><article className="product-card" key={p.id}><div className="food-emoji">{p.image?<img className="food-photo" src={p.image} alt={p.name} loading="lazy"/>:p.emoji}</div><div className="product-info"><div><strong>{p.name}</strong><small>{p.description}</small></div><div className="product-bottom"><b>{money(p.price)}</b><button className="add-btn" onClick={()=>addToCart(p)}>+ Adicionar</button></div></div></article>)}</div>
    {!available.length&&<div className="empty">Cardápio do dia ainda não foi liberado.</div>}
    {lastOrder&&<section className="checkout-card confirmation"><div className="confirm-mark">✓</div><div className="eyebrow dark">PEDIDO REGISTRADO</div><h2>Pedido #{lastOrder.id}</h2><p className="muted">Confira o resumo do seu pedido.</p>{lastOrder.items.map((l,i)=><div className="cart-line" key={i}><span>{l.qty}× {l.name}{l.note&&<small>{l.note}</small>}</span><b>{money(l.qty*l.price)}</b></div>)}<div className="total-row"><span>Total • {lastOrder.kind} • {lastOrder.payment}</span><strong>{money(lastOrder.total)}</strong></div><p className="hint">Este pedido foi salvo neste aparelho. Para a dona receber em outro celular, é necessário conectar um banco online.</p><button className="outline full" onClick={()=>setLastOrder(null)}>VOLTAR AO CARDÁPIO</button></section>}
    {cart.length>0&&<section className="checkout-card"><div className="section-head"><h2>Sua sacola</h2><b>{money(total)}</b></div>{cart.map((l,i)=><div className="cart-line" key={i}><div><b>{l.qty}× {l.name}</b><small>{l.note||'Sem observação'} • {money(l.price*l.qty)}</small></div><div className="qty"><button onClick={()=>changeQty(i,-1)}>−</button><span>{l.qty}</span><button onClick={()=>changeQty(i,1)}>+</button></div></div>)}
