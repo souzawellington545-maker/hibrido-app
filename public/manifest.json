@@ -1,11 +1,11 @@
 {
-  "name": "Lanchonete do Bairro",
-  "short_name": "Lanchonete",
-  "description": "Cardápio do dia, pedidos e entregas",
+  "name": "Esquina Lanche",
+  "short_name": "Esquina",
+  "description": "Cardápio, pedidos e entregas da Esquina Lanche",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f5f7f3",
-  "theme_color": "#174d3b",
+  "background_color": "#fff7f7",
+  "theme_color": "#b51f2a",
   "icons": [
     {
       "src": "/icon.svg",
